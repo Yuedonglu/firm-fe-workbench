@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FE tracker course</title>
+<meta name="claude:search" content="An online course site for a financial engineering work tracker: six modules from onboarding to monitoring, tool guides, in-browser SQL, Python, API and Git practice labs with review, a kanban board, a Planner task builder, docs, a command palette search and an AI tutor panel. Bright white and blue learning platform look with illustrated module covers. Also an onboarding academy, learning management site, or practice sandbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <div class="top-in">
+  <a class="logo" href="#home" aria-label="FE tracker course home"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0056d2"/><path d="M7 19 L12 13 L16 16 L21 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="9" r="2.2" fill="#ffc93c"/></svg><span>FE tracker <b>course</b></span></a>
+  <nav class="topnav scroll" aria-label="Main">
+   <a href="#home" data-nav="home">Home</a><a href="#course" data-nav="course">Course</a><a href="#labs" data-nav="labs">Practice labs</a><a href="#board" data-nav="board">Board</a><a href="#builder" data-nav="builder">Task builder</a><a href="#docs" data-nav="docs">Docs</a>
+  </nav>
+  <div class="top-act">
+   <button class="searchbtn" id="searchBtn" type="button" aria-label="Search, Command K"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+   <button class="btn pri" id="agentBtn" type="button" aria-expanded="false" aria-controls="agent">Ask agent</button>
+  </div>
+ </div>
+</header>
+
+<main id="main" tabindex="-1"><section class="wrap pagehead"><h1>Loading the course...</h1></section></main>
+
+<aside id="agent" aria-label="Agent panel">
+ <div class="ag-head"><div><b>Agent</b><span class="muted" id="agentCtx"></span></div><button class="iconbtn" id="agentClose" type="button" aria-label="Close agent panel">✕</button></div>
+ <div class="ag-bar"><label class="sr" for="provider">Model</label><select id="provider"><option value="claude">Claude</option><option value="grok">Grok</option></select><button class="link" id="agentClear" type="button">Clear chat</button></div>
+ <p class="ag-mode" id="agentMode"></p>
+ <div class="chat" id="chat" aria-live="polite"></div>
+ <div class="chips" id="agentChips"><button type="button" class="chip" data-q="Explain this page in plain terms.">Explain this page</button><button type="button" class="chip" data-q="Review my current work and tell me what to fix first.">Review my work</button><button type="button" class="chip" data-q="Give me a harder follow up exercise with synthetic data.">Harder exercise</button></div>
+ <form id="agentForm"><label class="sr" for="agentIn">Message</label><textarea id="agentIn" rows="2" placeholder="Ask about this page. Enter to send."></textarea><button class="btn pri" type="submit">Send</button></form>
+ <p class="fine">Synthetic data only. Never paste firm code, data, or names.</p>
+</aside>
+
+<div id="modal" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-label="Task details"><button class="iconbtn x" type="button" aria-label="Close">✕</button><div id="modalBody"></div></div></div>
+<div id="cmdk" class="overlay" hidden><div class="kbox" role="dialog" aria-modal="true" aria-label="Search"><input id="kq" type="search" placeholder="Search pages, tools, labs, terms, tasks" aria-label="Search" role="combobox" aria-controls="kl" aria-expanded="true"><ul id="kl" role="listbox"></ul><p class="fine">↑ ↓ to move · Enter to open · Esc to close</p></div></div>
+<div id="tour" hidden><div id="tourHl"></div><div id="tourPop" role="dialog" aria-label="Tour"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="data.js?v=3"></script>
+<script src="labs.js?v=3"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>

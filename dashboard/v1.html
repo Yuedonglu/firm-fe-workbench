@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FE work tracker guide</title>
+<meta name="claude:search" content="A working guide to a personal financial engineering work tracker: six Planner buckets from onboarding to monitoring, a reusable task format with a live builder and quality checks, starter tasks you can tick off, skills and tools per workstream, and a two week practice schedule. Swiss timetable style in black, white and signal red. Also an onboarding playbook, planner template and engineering lens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--red:light-dark(#e4002b,#ff3352);--grey:light-dark(#686868,#a0a0a0);--line:light-dark(#dcdcdc,#2c2c2c);--soft:light-dark(#f3f3f3,#191919)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:6px solid var(--ink)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:18px}
+h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+.lede{font-size:18px;color:var(--grey);margin-top:12px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border:1.5px solid var(--ink);border-radius:2px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.tag.inf{border-color:var(--red);color:var(--red)}
+.tag.own{border-style:dashed}
+.nav{display:flex;gap:6px;padding:14px 0 0;margin-top:22px;border-top:1px solid var(--line)}
+.nav a{padding:10px 12px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:2px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* board */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:26px;border-left:1px solid var(--line)}
+.col{display:flex;flex-direction:column;gap:8px;padding:14px 16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:inherit;min-height:250px}
+.col:hover{background:var(--soft)}
+.num{font-stretch:125%;font-weight:800;font-size:clamp(64px,8vw,104px);line-height:.85;color:var(--red)}
+.col b{font-stretch:112%;font-size:19px;line-height:1.15}
+.col span{font-size:14px;color:var(--grey)}
+.meter{height:8px;background:var(--soft);border:1px solid var(--line);margin-top:auto}
+.meter i{display:block;height:100%;background:var(--ink);width:0}
+.small{font-size:14px;color:var(--grey)}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-top:16px}
+.total strong{font-stretch:125%;font-size:40px;line-height:1}
+/* rules */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);counter-increment:s;font-stretch:125%;font-weight:800;font-size:28px;line-height:1;color:var(--red)}
+.steps{counter-reset:s}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.map div{background:var(--bg);padding:12px 14px}
+.map b{display:block}
+/* builder */
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.build{grid-template-columns:minmax(0,1fr)}}
+form label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text],input[type=date],textarea,select{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:2px;padding:10px;min-height:44px}
+textarea{min-height:64px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);outline:none}
+.seg{display:flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--ink);border-radius:2px;width:fit-content;max-width:100%}
+.seg label{margin:0;position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;padding:10px 14px;min-height:44px;font-weight:600;cursor:pointer;border-right:1px solid var(--line)}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--red);outline-offset:-3px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:2px;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button:hover{border-color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.out{position:sticky;top:16px}
+@media(max-width:860px){.out{position:static}}
+pre{background:var(--soft);border:1px solid var(--line);padding:14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.score{display:flex;align-items:baseline;gap:12px;margin:18px 0 6px}
+.score strong{font-stretch:125%;font-size:44px;line-height:1;color:var(--red)}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.checks li::before{content:"!";font-weight:800;color:var(--red)}
+.checks li.ok::before{content:"\2713";color:var(--ink)}
+.checks li.ok{color:var(--grey)}
+/* workstreams */
+.ws{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);gap:24px;padding:30px 0;border-top:3px solid var(--ink)}
+.ws:first-of-type{border-top:0;padding-top:6px}
+@media(max-width:640px){.ws{grid-template-columns:minmax(0,1fr);gap:6px}}
+.ws .num{font-size:clamp(80px,11vw,150px)}
+.ws .goal{font-size:18px;margin:6px 0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 30px}
+.tasks{list-style:none;padding:0;margin:0}
+.tasks label{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.tasks input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red)}
+.tasks input:checked+span{color:var(--grey);text-decoration:line-through;text-decoration-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chips span{font-size:14px;padding:4px 10px;background:var(--soft);border:1px solid var(--line);border-radius:2px}
+.note{background:var(--soft);padding:12px 14px;margin-top:12px;font-size:15px}
+.note b{display:block;margin-bottom:2px}
+.good{margin:0;padding-left:18px}
+.good li{margin-bottom:8px}
+.qs{font-size:14px;color:var(--grey);margin-top:8px}
+/* skills */
+.pr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.pr .p{font-stretch:125%;font-weight:800;font-size:30px;line-height:1}
+.pr .p.p0{color:var(--red)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px}
+.sk div b{display:block}
+.sk div span{font-size:14px;color:var(--grey);display:block}
+/* schedule */
+.tl{margin-top:10px}
+.tr{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.track{position:relative;height:34px;background:var(--soft)}
+.track i{position:absolute;top:0;bottom:0;background:var(--ink)}
+.tr.now .track i{background:var(--red)}
+.tr p{margin:6px 0 0;font-size:15px;grid-column:2}
+.tr .d{font-weight:700}
+.today{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red)}
+/* stack */
+.stackd{display:grid;gap:4px;margin:8px 0 24px}
+.lay{display:grid;grid-template-columns:44px minmax(120px,200px) minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;background:var(--soft);border-left:6px solid var(--ink)}
+.lay:nth-child(odd){border-left-color:var(--red)}
+.lay .n{font-stretch:125%;font-weight:800;font-size:26px;line-height:1}
+.lay small{color:var(--grey);font-size:14px}
+@media(max-width:600px){.lay{grid-template-columns:36px minmax(0,1fr)}.lay small{grid-column:2}}
+.cross{padding:10px 14px;border:1.5px dashed var(--grey);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--grey);font-weight:600}
+td select{min-height:40px;padding:6px 8px;font-size:15px;width:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px}
+.seq{list-style:none;padding:0;margin:0;counter-reset:q}
+.seq li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:10px 0;border-top:1px solid var(--line)}
+.seq li::before{counter-increment:q;content:counter(q);font-stretch:125%;font-weight:800;font-size:28px;line-height:1;color:var(--red)}
+.foot{font-size:14px;color:var(--grey)}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .3s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="border-top-color:var(--red)">
+<div class="in">
+<h1>FE work tracker guide</h1>
+<p class="lede">Six Planner buckets, one task format, a two week practice plan. A personal work inventory for a financial engineering and quant technology role at the firm. Not a confirmed project scope.</p>
+<p class="small"><span class="tag">Original</span>from the tracker &nbsp; <span class="tag inf">Inference</span>an AI suggestion, unverified &nbsp; <span class="tag own">Owner</span>yours to fill. Ticks and edits save in this browser only.</p>
+<div class="board" id="board"></div>
+<div class="total"><strong id="tot">0 of 36</strong><span class="small">starter tasks done across all six buckets</span><button id="reset" type="button">Clear ticks</button></div>
+<nav class="nav scroll" aria-label="Sections">
+<a href="#use">How to use</a><a href="#format">Task format</a><a href="#streams">Workstreams</a><a href="#skills">Skills</a><a href="#schedule">Dec 19 to 31</a><a href="#templates">Templates and review</a><a href="#lens">Inference</a><a href="#bounds">Boundaries</a>
+</nav>
+</div>
+</header>
+
+<section class="band" id="use">
+<div class="in">
+<h2>How to use the tracker</h2>
+<p><span class="tag">Original</span>Microsoft Planner (Basic plan) is the tracker. Detailed notes live in OneNote or Confluence and are linked from tasks. Code and tests live in VS Code and a Git repository.</p>
+<ol class="steps">
+<li><span>Create the six sections as <b>Planner buckets</b>. Buckets describe workstreams, not status.</span></li>
+<li><span>Add tasks gradually as real conversations and work reveal detail. <b>Do not invent owners or deadlines.</b></span></li>
+<li><span>Use task progress for Not started, In progress, Completed. Use priority for urgency.</span></li>
+<li><span>Put discussion notes, model logic, and decisions in OneNote or Confluence. Paste the links into Planner.</span></li>
+<li><span>Mark every task as <b>Observed, Learning, Proposed, or Assigned</b> in its description.</span></li>
+<li><span>Record blockers and next actions. Do not assign work to teammates until responsibilities are confirmed.</span></li>
+<li><span>Review weekly. Archive outdated items. Keep personal learning apart from production commitments.</span></li>
+</ol>
+<div class="map">
+<div><b>Bucket</b><span class="small">One of the six workstreams</span></div>
+<div><b>Progress</b><span class="small">Not started, In progress, Completed</span></div>
+<div><b>Priority</b><span class="small">Urgency only</span></div>
+<div><b>Notes</b><span class="small">The task format below, pasted in</span></div>
+<div><b>Attachments</b><span class="small">Links to OneNote, Confluence, repo, ticket</span></div>
+<div><b>Label</b> <span class="tag inf">Inference</span><span class="small">One label per type (Observed, Learning, Proposed, Assigned) so the board filters by type</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="format">
+<div class="in">
+<h2>Reusable Planner task format</h2>
+<p><span class="tag">Original</span>Every task uses these eleven fields. Fill the builder, check the score, then copy the text into the task's notes in Planner. <span class="tag inf">Inference</span>The quality checks are a suggested bar, not part of the original.</p>
+<div class="build">
+<form id="tf" autocomplete="off">
+<div class="btns"><button type="button" class="ex" data-i="0">Example: blocker</button><button type="button" class="ex" data-i="1">Example: practice</button><button type="button" class="ex" data-i="2">Example: mapping</button><button type="button" id="clr">Clear</button></div>
+<p class="small">Examples are drawn from the tracker and use no firm facts.</p>
+<label for="f-bucket">Bucket</label>
+<select id="f-bucket"></select>
+<label for="f-title">Title</label>
+<input type="text" id="f-title" placeholder="Specific action or question">
+<label>Type</label>
+<div class="seg" role="radiogroup" aria-label="Type">
+<label><input type="radio" name="type" id="f-t-obs" value="Observed"><span>Observed</span></label>
+<label><input type="radio" name="type" id="f-t-lrn" value="Learning"><span>Learning</span></label>
+<label><input type="radio" name="type" id="f-t-pro" value="Proposed"><span>Proposed</span></label>
+<label><input type="radio" name="type" id="f-t-asg" value="Assigned"><span style="border-right:0">Assigned</span></label>
+</div>
+<label for="f-why">Why it matters</label><textarea id="f-why"></textarea>
+<label for="f-know">What I know so far</label><textarea id="f-know"></textarea>
+<label for="f-q">Questions / missing information</label><textarea id="f-q"></textarea>
+<label for="f-next">Next action</label><input type="text" id="f-next">
+<div class="row2">
+<div><label for="f-owner">Owner (only if confirmed)</label><input type="text" id="f-owner"></div>
+<div><label for="f-date">Target date (only if known)</label><input type="date" id="f-date"></div>
+</div>
+<label for="f-block">Dependency / blocker</label><input type="text" id="f-block">
+<label for="f-ev">Evidence / link</label><input type="text" id="f-ev" placeholder="OneNote, Confluence, repo, ticket, document">
+<label for="f-done">Done when</label><input type="text" id="f-done" placeholder="Concrete outcome">
+</form>
+<div class="out">
+<div class="btns"><button type="button" class="pri" id="copy">Copy task text</button><span class="small" id="copied" aria-live="polite"></span></div>
+<pre id="pv"></pre>
+<div class="score"><strong id="sc">0/0</strong><span>quality checks pass <span class="tag inf">Inference</span></span></div>
+<div class="meter"><i id="scbar"></i></div>
+<ul class="checks" id="ck"></ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="streams">
+<div class="in">
+<h2>The six workstreams</h2>
+<p><span class="tag">Original</span>Goal, starter tasks, skills and tools, and the useful output come straight from the tracker. <span class="tag inf">Inference</span>The "make it good" notes and the question links are suggestions from the engineering lens.</p>
+<div id="ws"></div>
+</div>
+</section>
+
+<section class="band" id="skills">
+<div class="in">
+<h2>Skill development priorities</h2>
+<p><span class="tag">Original</span>Each skill has the evidence that proves progress. <span class="tag inf">Inference</span>The tools are a learning list. None is confirmed as installed, licensed, or approved at the firm.</p>
+<div id="pr"></div>
+</div>
+</section>
+
+<section class="band" id="schedule">
+<div class="in">
+<h2>December 19 to 31: light touch preparation</h2>
+<p><span class="tag">Original</span>Personal practice, not a commitment to deliver production changes. About 1 to 2 hours per available day. Real onboarding needs come first.</p>
+<div class="tl" id="tl"></div>
+<div class="note"><b><span class="tag inf">Inference</span>A sharper order from an application view</b>The plan runs model, then tests, then API. Contracts first, then a stored baseline, then one thin vertical slice (one synthetic loan, one scenario, one endpoint, one chart) surfaces integration questions earlier.</div>
+</div>
+</section>
+
+<section class="band" id="templates">
+<div class="in two">
+<div>
+<h2>Meeting note template</h2>
+<p><span class="tag">Original</span>From workstream 5. Use it for every discussion, then link it from the Planner task.</p>
+<div class="btns"><button type="button" id="copym">Copy template</button><span class="small" id="copiedm" aria-live="polite"></span></div>
+<pre id="mt">Topic / date:
+Participants:
+Context / objective:
+What was explained:
+Modeling assumptions / technical decisions:
+Open questions:
+Actions (owner only if confirmed, due date only if known):
+Dependencies / risks:
+Links / evidence:</pre>
+</div>
+<div>
+<h2>Weekly review questions</h2>
+<p><span class="tag">Original</span>Ask these every week before archiving anything.</p>
+<ol class="seq">
+<li><span>What did I learn about the firm's actual workflow this week?</span></li>
+<li><span>Which items are confirmed assignments versus observations or ideas?</span></li>
+<li><span>Which assumptions, owners, or interfaces remain unclear?</span></li>
+<li><span>What modeling or engineering dependency could block progress?</span></li>
+<li><span>What can I document now so I do not need to ask the same question twice?</span></li>
+<li><span>What one Python, SQL, API, or testing skill should I practice next?</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="lens">
+<div class="in">
+<h2>Inference: how the pieces fit together</h2>
+<p><span class="tag inf">Inference</span>The tracker's workflow chain (inputs, assumptions, cash flows, scenarios, risk outputs, downstream consumers) read as a stack, with the workstreams that touch each layer. Nothing here describes how the firm actually works.</p>
+<div class="stackd" id="stk"></div>
+<div class="cross"><b>Across all layers:</b> testing and reconciliation, run tracking, access, documentation.</div>
+<div class="two" style="margin-top:34px">
+<div>
+<h3>Where the tracker is thin from an application view</h3>
+<ul class="good">
+<li><b>No named consumer.</b> "Downstream consumers" is never broken down.</li>
+<li><b>No run identity.</b> Nothing ties code version, input snapshot, assumption version, and scenario set.</li>
+<li><b>No contract between layers.</b> Inputs and outputs are topics, not versioned schemas.</li>
+<li><b>No job model.</b> Nothing on how a caller starts a run or learns it finished.</li>
+<li><b>No access model.</b> Who may see which results is open.</li>
+<li><b>No environments or deploy path.</b></li>
+<li><b>No freshness expectation.</b></li>
+<li><b>No error model.</b> What a consumer sees when a run fails.</li>
+</ul>
+</div>
+<div>
+<h3>Areas to look into, in order</h3>
+<ol class="good">
+<li>Ownership map: who owns models, engineering, data, and risk</li>
+<li>The real data path: system of record to outputs</li>
+<li>Approval gates: what an approved baseline is, who signs off</li>
+<li>Tooling policy: which tools and AI services are approved</li>
+<li>Existing consumers of risk outputs</li>
+<li>Run mechanics: launch, monitor, reproduce</li>
+<li>Access: what you may see, in which environments</li>
+<li>Calculation conventions: principal, prepayment, default order</li>
+</ol>
+</div>
+</div>
+<h3 style="margin-top:34px">Open questions</h3>
+<p class="small">Status saves in this browser. Record answers in <code>docs/02-assumptions-and-questions.md</code>.</p>
+<div class="scroll"><table class="stack" id="qt"><thead><tr><th>ID</th><th>Question</th><th>Layer</th><th>Origin</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="bounds">
+<div class="in two">
+<div>
+<h2>Boundaries</h2>
+<ul class="good">
+<li><span class="tag">Original</span>The six buckets and tasks are a proposed personal structure, not verified firm processes or assignments.</li>
+<li><span class="tag">Original</span>No confidential portfolio data, proprietary code, credentials, or client details in unapproved tools or external AI services.</li>
+<li><span class="tag">Original</span>Fictional or synthetic data for personal exercises. Follow company policy for production data, code, and documentation.</li>
+<li><span class="tag">Original</span>Confirm ownership, deadlines, and acceptance criteria before treating a task as committed.</li>
+<li><span class="tag inf">Inference</span>Cursor and other AI coding tools count as external AI services. Keep firm code and data out of them unless the firm approves.</li>
+</ul>
+</div>
+<div>
+<h2>Where this comes from</h2>
+<p>Built from the workbench docs: <code>00-original-tracker.md</code> (read only), <code>01-engineering-lens.md</code>, <code>02-assumptions-and-questions.md</code>, <code>03-dashboard-brief.md</code>, <code>05-briefing.md</code>.</p>
+<p class="foot">Your own insights go in the docs with the <span class="tag own">Owner</span> label. Inference lines stay inference until you relabel them.</p>
+</div>
+</div>
+</section>
+
+<script>
+{
+const WS=[
+{n:1,name:"Onboarding and knowledge transfer",short:"Onboarding",goal:"Understand the people, systems, data flow, model ownership, and expectations before proposing changes.",
+tasks:["Map the end to end mortgage and loan modeling workflow: inputs → assumptions → cash flows → scenarios → risk outputs → downstream consumers.","Identify key modeler, engineer, data, risk, and business interfaces. Document known responsibilities without assigning tasks.","Clarify my own deliverables, decision rights, and acceptance criteria with relevant stakeholders.","Inventory major applications, repositories, databases, environments, and documentation locations I am authorized to access.","Capture glossary and open questions: UPB, CPR/SMM, CDR, severity, recovery lag, WAL, PV, OAD/DV01, scenario IDs."],
+tools:["Planner","OneNote / Confluence","SharePoint","Git repository navigation","SQL Server Management Studio","Architecture diagrams"],
+output:"One page system and workflow map, stakeholder and ownership notes, glossary, prioritized question log.",
+extra:null,
+good:["Draw the workflow map as the seven layer stack below, so every later task has a layer to point at.","Start with the ownership map. Write only what someone confirmed, and log each gap as a question with an ID.","Settle the tooling policy before any firm material touches a tool.","Keep the glossary in engineering terms: put the unit in every rate name."],
+qs:"Q1, Q6, Q10"},
+{n:2,name:"Mortgage modeling",short:"Modeling",goal:"Understand and eventually contribute to reliable loan level cash flow projections and portfolio risk analytics.",
+tasks:["Understand existing loan inputs: UPB, coupon, maturity, payment schedule, delinquency or default status, product type.","Document calculation order and conventions for scheduled principal, interest, prepayments, defaults, losses, recoveries, and ending balance.","Understand how prepayment and default assumptions respond to interest rates, macroeconomic paths, and borrower characteristics.","Trace scenario definitions through projected monthly cash flows and risk profiles. Identify which metrics are produced and consumed.","Learn model validation and reconciliation expectations, reference runs, tolerances, and known limitations.","Build a synthetic data practice model, separate from proprietary production models."],
+tools:["Python","pandas","NumPy","Jupyter / VS Code","SQL","Plotly","CPR/SMM, CDR, severity","WAL, discounted cash flow","Duration / DV01"],
+output:"Model input and output dictionary, calculation flow notes, small tested cash flow example, list of validation questions.",
+extra:["Practice exercise","Model a hypothetical 30 year fixed rate loan, compare 0%, 8%, and 20% CPR, add a default and recovery assumption, and reconcile monthly balances. Use explicit timing conventions."],
+good:["Write the loan input schema first: types, units, allowed values. Every later layer depends on it.","Treat the order of principal, prepayment, and default within a month as a contract, written next to the code.","Say whether period 0 or period 1 is the first payment.","Compare results within a stated tolerance, never by exact equality."],
+qs:"Q2, Q3"},
+{n:3,name:"Engineering and modernization",short:"Engineering",goal:"Understand legacy modeling code and help make calculations modular, testable, scalable, and accessible through APIs without unintentionally changing financial logic.",
+tasks:["Review the structure and dependencies of existing modeling code, where access is approved.","Identify data ingestion, calculation engine, scenario runner, risk aggregation, and output interfaces.","Document modernization candidates: hardcoded assumptions, duplicated logic, slow loops, weak tests, brittle file paths, unclear interfaces.","Learn Git branches, commits, pull requests, code review, and safe refactoring practices.","Add or study unit and regression tests for cash flow invariants and approved reference outputs.","Explore API calls and contracts: authentication, JSON schemas, pagination, timeouts, retries, errors, versioning.","Understand how thousands of scenarios are executed, batched, monitored, and reproduced.","Benchmark before optimizing. Compare correctness, runtime, memory, and numerical tolerance."],
+tools:["VS Code","Python","Git","pytest","Pydantic","httpx / requests","FastAPI","SQL","NumPy","Numba","cProfile","Later: Dask / Ray"],
+output:"Code and dependency map, API contract notes, regression test results, runtime benchmark, modernization backlog.",
+extra:["Practice exercise","Refactor a small synthetic loan model into inputs.py, cashflows.py, scenarios.py, risk.py, and tests/. Expose a local FastAPI endpoint and benchmark 10, 100, then 1,000 scenarios.","Key safeguard","Establish approved baseline results and model owner review before changing production financial logic. Speed is not success without reconciliation."],
+good:["Never change logic and structure in the same step. Refactor with outputs held equal, then change logic separately.","Write the API contract before the code. Three endpoints cover a first slice: submit a run, get its status, get its results.","Give every run an ID tying code version, input snapshot, assumption version, and scenario set.","Record correctness, runtime, and memory together at each scale step."],
+qs:"Q4, Q5, Q7, Q8, Q9"},
+{n:4,name:"Coordination and follow ups",short:"Coordination",goal:"Convert discussions among modelers, engineers, and risk users into visible questions, decisions, dependencies, and next steps.",
+tasks:["Capture discussions on modeling methodology, engineering design, deliverables, and acceptance criteria.","Maintain an open questions list and follow up on unclear assumptions or interfaces.","Track dependencies such as methodology sign off before refactoring or test data availability before validation.","Note blockers and impacts on downstream tasks without implying unconfirmed ownership.","Prepare concise weekly discussion points: progress, risks, decisions needed, next actions."],
+tools:["Planner Board / Grid views","Teams","Outlook","OneNote / Confluence","Jira terms: epic, story, bug, acceptance criteria"],
+output:"Action log, dependency and blocker register, decision log, short stakeholder updates.",
+extra:["Example blocker","The order of scheduled principal, prepayment, and default application is not confirmed. Record the question, affected calculations and tests, decision owner if known, and next follow up."],
+good:["Every blocker names what it blocks: which calculation, test, or task.","When two sources disagree, keep both sides and log the conflict as a question.","Mark what is confirmed versus observed in each weekly update, so no one reads an idea as a commitment."],
+qs:"Q2, Q8"},
+{n:5,name:"Documentation and handover",short:"Documentation",goal:"Preserve technical knowledge so model logic, code behavior, and operational responsibilities can be understood and reproduced.",
+tasks:["Create reusable meeting notes and decision log templates.","Draft a model specification template: purpose, inputs, assumptions, formulas, timing conventions, outputs, limitations.","Document code walkthroughs: modules, dependencies, configuration, interfaces, tests, and known issues.","Capture API contracts and sample request and response payloads with synthetic or approved data.","Draft a handover and runbook outline: setup, execution, monitoring, failure handling, validation, support contacts.","Link documentation back to relevant Planner tasks and code changes."],
+tools:["Markdown","OneNote","Confluence","SharePoint","Git README files","OpenAPI / FastAPI docs","Mermaid diagrams"],
+output:"Searchable meeting notes, model specification, architecture notes, API documentation, runbook, handover checklist.",
+extra:["Template","Meeting note template is in the templates section below."],
+good:["Every doc links to a Planner task, and every task links back. A doc no task points to gets lost.","Label each line with its origin: original, owner, or inference.","When original reasoning is replaced, log it with the date and why."],
+qs:"Q9"},
+{n:6,name:"Monitoring and reporting",short:"Monitoring",goal:"See what is moving, what is blocked, and whether modernization improves model quality and delivery.",
+tasks:["Review active tasks and unanswered questions weekly.","Track milestones and deliverables only after they are confirmed.","Track validation status: baseline available, test coverage, reconciliation, approval.","Understand operational metrics for scenario runs: success and failure, runtime, throughput, memory, reproducibility.","Learn risk output checks: cash flow totals, PV and WAL, scenario sensitivity, outliers, missing inputs.","Write a short weekly status summary with completed work, in progress work, blockers, decisions needed, and next steps."],
+tools:["Planner Charts / Board","Excel","SQL","Python logging","Plotly / Power BI","pytest reports","Internal application monitoring"],
+output:"Weekly status note, validation checklist, scenario performance benchmark, risk output review notes.",
+extra:null,
+good:["Two views: the work (questions, blockers, validation) and the model (runs, results, scenario comparison).","Read only first: the dashboard shows stored results keyed by run ID and never starts a calculation.","Decide how fresh a result must be before it counts as stale."],
+qs:"Q11, Q12"}
+];
+const PR=[
+["P0",[["Work capture and follow through","Planner, OneNote / Confluence","Clear task descriptions, decisions, blockers, next actions"],["Python for loan cash flows","Python, pandas, NumPy","Reconciled synthetic loan cash flow model"],["Code safety and modernization","Git, pytest, VS Code","Modular code and passing regression tests"]]],
+["P1",[["SQL and data lineage","SSMS / SQL, schemas, joins","Trace a loan input to an output"],["API integration","httpx, JSON, Pydantic, FastAPI","Call and expose a local model endpoint"],["Scenario scaling","NumPy, cProfile, Numba","Correctness and runtime benchmark at 1,000 scenarios"],["Model and risk interpretation","CPR, CDR, WAL, PV, DV01 / OAD","Explain assumptions and risk movements"]]],
+["P2",[["Reporting and visualization","Plotly, Power BI","Cash flow and scenario comparison dashboard"],["Distributed execution","Dask / Ray, job queues","Know when parallelism is warranted"]]]
+];
+const TL=[[19,21,"Dec 19 to 21","Set up six Planner buckets; capture known workstreams and questions","Living work inventory and first meeting note template"],[22,24,"Dec 22 to 24","Review loan cash flow concepts; write a synthetic amortization and prepayment example","Python cash flow notebook or script, plus assumption notes"],[25,27,"Dec 25 to 27","Add tests, scenarios, and basic performance measurement","Regression checks and a 100 to 1,000 scenario benchmark"],[28,29,"Dec 28 to 29","Practice an API request and basic SQL queries","Local API demo and data flow notes"],[30,31,"Dec 30 to 31","Review knowledge gaps, documentation, and next steps","One page status and handover summary, plus January backlog"]];
+const LAY=[[7,"Application","Dashboard and other consumers","6"],[6,"API contract","How anything asks for results","3, 5"],[5,"Risk outputs","Aggregation and metrics","2, 6"],[4,"Scenarios","Running many cases, in bulk","2, 3"],[3,"Cash flow engine","The core calculation","2, 3"],[2,"Assumptions","Model inputs and configuration","2"],[1,"Data","Loan inputs and where they come from","1, 2"]];
+const Q=[["Q1","inf","What is the system of record for loan inputs, and how do they reach the model: files, database, or API?","Data"],["Q2","s4","In what order are scheduled principal, prepayment, and default applied within a month?","Engine"],["Q3","inf","Are assumptions stored as versioned data or written into code?","Assumptions"],["Q4","s3","How are thousands of scenarios executed, batched, monitored, and reproduced?","Scenarios"],["Q5","inf","How is a run started today: on a schedule, on demand, or both?","Scenarios"],["Q6","inf","Who consumes risk outputs today, and in what form: file, table, report, or API?","Risk outputs"],["Q7","inf","Is there an API in front of the models now, or is that the modernization target?","API"],["Q8","s3","What counts as an approved baseline, and who reviews changes to financial logic?","Testing"],["Q9","inf","What identifies a run: code version, input snapshot, assumption version, scenario set?","Run tracking"],["Q10","s1","Which applications, repositories, databases, and environments am I authorized to access?","Access"],["Q11","inf","Would a dashboard read stored results, call an API, or query the model directly?","Application"],["Q12","inf","How fresh must a result be to be useful?","Application"]];
+const EX=[
+{bucket:"4",title:"Confirm the order of scheduled principal, prepayment, and default within a month",type:"Learning",why:"The order changes every balance and every regression test.",know:"The tracker names it as an example blocker. Standard market practice varies.",q:"Which order does the production model use? Is it written down anywhere?",next:"Ask at the next modeling walkthrough and record the answer in the decision log",owner:"",block:"Methodology sign off",ev:"OneNote: modeling questions page",done:"The order is written in the model spec and a test asserts it"},
+{bucket:"2",title:"Build a synthetic 30 year fixed rate loan at 0%, 8%, and 20% CPR",type:"Learning",why:"Practices cash flow mechanics without touching proprietary models.",know:"CPR converts to a monthly SMM: SMM = 1 - (1 - CPR)^(1/12).",q:"Which timing convention should the example follow?",next:"Write the amortization loop in Python with explicit units",owner:"",block:"",ev:"Git repo: practice/cashflows.py",done:"Monthly balances reconcile to zero at maturity for all three CPRs, with a pytest check"},
+{bucket:"1",title:"Map the data path from loan inputs to risk outputs",type:"Observed",why:"Every later design decision depends on where data starts and lands.",know:"The tracker lists the chain: inputs, assumptions, cash flows, scenarios, risk outputs, downstream consumers.",q:"What is the system of record? Who owns each hop?",next:"Draft a one page map and mark every unknown hop as a question",owner:"",block:"Access to architecture docs",ev:"Confluence: workflow map draft",done:"A one page map exists with each hop marked confirmed or unknown"}];
+const FIELDS=[["Title","f-title"],["Type",null],["Why it matters","f-why"],["What I know so far","f-know"],["Questions / missing information","f-q"],["Next action","f-next"],["Owner (only if confirmed)","f-owner"],["Dependency / blocker","f-block"],["Target date (only if known)","f-date"],["Evidence / link","f-ev"],["Done when","f-done"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="fe-tracker-guide-v1";
+let st={t:{},q:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+$("board").innerHTML=WS.map(w=>`<a class="col" href="#ws-${w.n}"><div class="num">${w.n}</div><b>${w.name}</b><span>${w.goal}</span><span id="bc-${w.n}"></span><div class="meter"><i id="bm-${w.n}"></i></div></a>`).join("");
+
+$("ws").innerHTML=WS.map(w=>`<article class="ws" id="ws-${w.n}"><div class="num">${w.n}</div><div>
+<h2 style="margin-bottom:0">${w.name}</h2><p class="goal">${w.goal}</p>
+<div class="grid3">
+<div><h3>Starter Planner tasks</h3><ul class="tasks">${w.tasks.map((t,i)=>`<li><label><input type="checkbox" class="sv" id="t-${w.n}-${i}" ${st.t[`${w.n}-${i}`]?"checked":""}><span>${esc(t)}</span></label></li>`).join("")}</ul></div>
+<div><h3>Skills and tools to explore</h3><div class="chips">${w.tools.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+<h3>Useful output</h3><p>${w.output}</p>
+${w.extra?w.extra.reduce((a,x,i)=>i%2?a:a+`<div class="note"><b>${x}</b>${esc(w.extra[i+1])}</div>`,""):""}</div>
+<div><h3><span class="tag inf">Inference</span>Make it good</h3><ul class="good">${w.good.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>
+<p class="qs">Feeds open questions ${w.qs}</p></div>
+</div></div></article>`).join("");
+
+const prog=()=>{let all=0;WS.forEach(w=>{const d=w.tasks.filter((_,i)=>st.t[`${w.n}-${i}`]).length;all+=d;$("bc-"+w.n).textContent=`${d} of ${w.tasks.length} starter tasks`;$("bm-"+w.n).style.width=(d/w.tasks.length*100)+"%"});$("tot").textContent=`${all} of 36`};
+$("ws").addEventListener("change",e=>{const m=e.target.id.match(/^t-(\d)-(\d+)$/);if(!m)return;const k=m[1]+"-"+m[2];if(e.target.checked)st.t[k]=1;else delete st.t[k];save();prog()});
+$("reset").addEventListener("click",()=>{st.t={};save();document.querySelectorAll("#ws input[type=checkbox]").forEach(c=>c.checked=false);prog()});
+prog();
+
+$("pr").innerHTML=PR.map(([p,rows])=>`<div class="pr"><div class="p ${p.toLowerCase()}">${p}</div><div class="sk">${rows.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span><span>Evidence: ${r[2]}</span></div>`).join("")}</div></div>`).join("");
+
+const now=new Date();const td=(now.getFullYear()===2026&&now.getMonth()===11)?now.getDate():null;
+const pos=d=>((d-19)/13*100);
+$("tl").innerHTML=TL.map(r=>{const on=td&&td>=r[0]&&td<=r[1];return `<div class="tr${on?" now":""}"><div class="d">${r[2]}${on?' <span class="tag inf">Now</span>':""}</div><div class="track" aria-hidden="true"><i style="left:${pos(r[0])}%;width:${pos(r[1]+1)-pos(r[0])}%"></i>${td&&td>=19?`<span class="today" style="left:${pos(td)+100/26}%"></span>`:""}</div><p><b>${r[3]}.</b> <span class="small">Deliverable: ${r[4]}.</span></p></div>`}).join("");
+
+$("stk").innerHTML=LAY.map(l=>`<div class="lay"><span class="n">${l[0]}</span><b>${l[1]}</b><small>${l[2]}. Workstreams ${l[3]}</small></div>`).join("");
+
+const tb=$("qt").tBodies[0];
+tb.innerHTML=Q.map(q=>`<tr><td><b>${q[0]}</b></td><td>${q[2]}</td><td>${q[3]}</td><td>${q[1]==="inf"?'<span class="tag inf">Inference</span>':`<span class="tag">Original ${q[1]}</span>`}</td><td><select class="sv" id="qs-${q[0]}" aria-label="Status of ${q[0]}">${["Open","Asked","Answered"].map(s=>`<option${(st.q[q[0]]||"Open")===s?" selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("");
+tb.addEventListener("change",e=>{const id=e.target.id.replace("qs-","");st.q[id]=e.target.value;save()});
+
+/* builder */
+$("f-bucket").innerHTML=WS.map(w=>`<option value="${w.n}">${w.n}. ${w.name}</option>`).join("");
+const typ=()=>{const r=document.querySelector('input[name=type]:checked');return r?r.value:""};
+const val=id=>$(id).value.trim();
+const text=()=>{const w=WS[+$("f-bucket").value-1];return `Bucket: ${w.n}. ${w.name}\n`+FIELDS.map(([l,id])=>{let v=id?val(id):typ();if(l==="Title"&&!v)v="[Specific action or question]";if(l==="Type"&&!v)v="Observed | Learning | Proposed | Assigned";return `${l}: ${v}`}).join("\n")};
+const VAGUE=/^(understand|learn|know|better|improve|look into|explore|more|done|finished)\b|\b(better|understand)\b/i;
+const SECRET=/password|passwd|credential|api[ _-]?key|token|ssn|account number|client name/i;
+const checks=()=>{const t=typ(),o=val("f-owner"),dn=val("f-done"),ti=val("f-title"),all=FIELDS.map(f=>f[1]?val(f[1]):"").join(" ");return [
+[ti.split(/\s+/).length>=4,"Title is a specific action or question, at least four words"],
+[!!t,"Type is set: Observed, Learning, Proposed, or Assigned"],
+[!!val("f-why"),"Why it matters is filled"],
+[!!val("f-next"),"Next action is one concrete step"],
+[t==="Assigned"?!!o:!o,t==="Assigned"?"Assigned work names its confirmed owner":"Owner is blank unless the work is confirmed as assigned"],
+[!!val("f-ev"),"Evidence link points to OneNote, Confluence, repo, or ticket"],
+[!!dn&&!VAGUE.test(dn),"Done when is an observable outcome, not \"understand\" or \"better\""],
+[t!=="Proposed"||!!val("f-block")||!!val("f-q"),"A proposed change names its dependency or open question"],
+[!SECRET.test(all),"No credentials, client details, or confidential data"]]};
+const draw=()=>{$("pv").textContent=text();const c=checks(),ok=c.filter(x=>x[0]).length;$("sc").textContent=`${ok}/${c.length}`;$("scbar").style.width=(ok/c.length*100)+"%";$("ck").innerHTML=c.map(x=>`<li class="${x[0]?"ok":""}">${esc(x[1])}</li>`).join("")};
+$("tf").addEventListener("input",draw);$("tf").addEventListener("change",draw);
+const fill=x=>{$("f-bucket").value=x.bucket;["title","why","know","q","next","owner","ev","done"].forEach(k=>$("f-"+k).value=x[k]||"");$("f-block").value=x.block||"";$("f-date").value="";document.querySelectorAll("input[name=type]").forEach(r=>r.checked=r.value===x.type);draw()};
+document.querySelectorAll(".ex").forEach(b=>b.addEventListener("click",()=>fill(EX[+b.dataset.i])));
+$("clr").addEventListener("click",()=>fill({bucket:"1",type:""}));
+const cp=(src,msg)=>{const s=$(src).textContent;const done=t=>{$(msg).textContent=t;setTimeout(()=>$(msg).textContent="",2500)};
+if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>done("Copied"),()=>{selectEl(src);done("Selected, press copy")});else{selectEl(src);done("Selected, press copy")}};
+const selectEl=id=>{const r=document.createRange();r.selectNodeContents($(id));const g=getSelection();g.removeAllRanges();g.addRange(r)};
+$("copy").addEventListener("click",()=>cp("pv","copied"));
+$("copym").addEventListener("click",()=>cp("mt","copiedm"));
+fill(EX[0]);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not(.sv),textarea,select:not(.sv)').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

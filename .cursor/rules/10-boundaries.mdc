@@ -1,0 +1,25 @@
+---
+description: Data, confidentiality, and naming boundaries. Applies to every chat.
+alwaysApply: true
+---
+
+# Boundaries
+
+## Never
+
+- Never write the organization's real name. Use "the firm".
+- Never add confidential portfolio data, proprietary code, credentials, or client details to this project.
+- Never paste real production data into a prompt, a file, or a test fixture.
+- Never state a fact about the firm's systems, people, owners, or deadlines that is not written in this project.
+- Never edit `docs/00-original-tracker.md`.
+
+## Always
+
+- Use fictional or synthetic data for every example, test, and demo.
+- Mark guesses as `[Inference]`.
+- If a request would need real firm data or code, stop and say so, then offer a synthetic version.
+
+## If the firm's name appears
+
+- In a file you are editing: replace it with "the firm" and tell the owner.
+- In pasted content from the owner: do not repeat it back. Use "the firm" in the reply.

@@ -1,0 +1,42 @@
+---
+description: Engineering standards for any code added to this project. Use when writing or reviewing Python, TypeScript, or SQL.
+globs: **/*.py, **/*.ts, **/*.tsx, **/*.sql
+alwaysApply: false
+---
+
+# Engineering standards
+
+These come from section 3 of the original tracker, restated as rules. The owner can tighten them.
+
+## Financial logic safety
+
+- Never change calculation logic and structure in the same step. Refactor first with outputs held equal, then change logic as a separate, reviewed step.
+- Before any refactor, capture a baseline output and write a regression test against it.
+- State the numerical tolerance for every comparison. Do not use exact float equality.
+- A speed gain does not count until outputs reconcile to the baseline.
+
+## Conventions that must be explicit
+
+- Units: annual or monthly, percent or decimal. Name them in the variable or the schema.
+- Timing: the order in which scheduled principal, prepayment, and default are applied within a month. Write it down next to the code.
+- Day count and period indexing: say whether period 0 or period 1 is the first payment.
+
+## Structure
+
+- Keep inputs, cash flow engine, scenario runner, and risk aggregation as separate modules.
+- Validate inputs and outputs at every boundary with typed schemas.
+- No hardcoded file paths, credentials, or assumptions inside functions. Use configuration.
+
+## Testing
+
+- Unit tests for invariants: balances never go negative, principal paid sums to the starting balance when there are no losses, cash in equals cash out.
+- Regression tests against a stored synthetic baseline.
+
+## Performance
+
+- Benchmark before optimizing. Record correctness, runtime, and memory together.
+- Scale in steps: 10, then 100, then 1,000 scenarios.
+
+## Data
+
+- Synthetic data only. See `10-boundaries.mdc`.

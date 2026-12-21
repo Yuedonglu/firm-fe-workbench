@@ -1,0 +1,29 @@
+---
+description: Project purpose, reader, priorities, and file map. Applies to every chat.
+alwaysApply: true
+---
+
+# Project context
+
+- This is a personal planning workspace built on an existing financial engineering work tracker.
+- The owner is a full stack engineer. They did not write the original tracker and do not know the organization from the inside.
+- Refer to the organization only as "the firm". Never write its real name.
+- Nothing here is confirmed scope. The original tracker says so itself in its boundaries section.
+
+## Priorities, in order
+
+1. How the pieces fit together (systems, data flow, ownership)
+2. The dashboard, whose features are not decided yet
+3. The finance domain, kept light
+
+## Where to look first
+
+- The plan by stack layer: `docs/01-engineering-lens.md`
+- Open questions and assumptions: `docs/02-assumptions-and-questions.md`
+- The untouched source: `docs/00-original-tracker.md`
+
+## How to answer
+
+- Lead with the answer, then bullets.
+- Explain finance terms in engineering language and point to `docs/04-finance-glossary.md`.
+- When the owner asks how something works at the firm, say it is unknown unless a doc in this project states it, then add it as a question in `docs/02-assumptions-and-questions.md`.

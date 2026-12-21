@@ -1,0 +1,33 @@
+---
+description: How to add insights to the docs without overwriting the original reasoning. Use when editing anything under docs.
+globs: docs/**/*.md
+alwaysApply: false
+---
+
+# Insight layering
+
+The original tracker holds someone else's reasoning. The owner wants to build on it, not push it out.
+
+## Origin labels
+
+Every new line of substance in `docs/01` and `docs/02` starts with one label:
+
+- `[Original]`: restates or points to the original tracker. Include the section number.
+- `[Owner]`: the owner's own insight, in their words.
+- `[Inference]`: an AI assistant's suggestion. Unverified until the owner confirms it.
+
+## Rules
+
+1. Add, do not replace. A new insight sits next to the original point it relates to.
+2. Replace original reasoning only when the owner says it is necessary. Then add a row to the replacement log in `docs/01-engineering-lens.md` with the date, what changed, and why.
+3. Never promote `[Inference]` to `[Owner]`. Ask the owner to confirm, then let them relabel it.
+4. When the owner dictates an insight, record it close to their wording. Do not polish it into something they did not say.
+5. If an insight conflicts with the original, keep both and flag the conflict as a question in `docs/02-assumptions-and-questions.md`.
+6. Keep `docs/00-original-tracker.md` untouched.
+
+## Where things go
+
+- A sharper task or a design view: `docs/01-engineering-lens.md`, under the matching layer
+- A question or an untested belief: `docs/02-assumptions-and-questions.md`
+- A dashboard idea: `docs/03-dashboard-brief.md`, under candidates, not decisions
+- A finance term: `docs/04-finance-glossary.md`
